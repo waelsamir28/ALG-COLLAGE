@@ -2,6 +2,7 @@ const { app, BrowserWindow, ipcMain, dialog, Menu } = require('electron');
 const path = require('path');
 const fs = require('fs/promises');
 
+// تحسين استهلاك الذاكرة لمعالجة ملفات الطباعة عالية الدقة 300 DPI
 app.commandLine.appendSwitch('js-flags', '--max-old-space-size=4096');
 app.commandLine.appendSwitch('disable-renderer-backgrounding');
 
@@ -12,6 +13,7 @@ function createWindow() {
     minWidth: 1024,
     minHeight: 680,
     title: 'ALG-COLLAGE | PRO 300 DPI Edition',
+    icon: path.join(__dirname, 'icon.png'),
     backgroundColor: '#111215',
     show: false,
     autoHideMenuBar: true,
